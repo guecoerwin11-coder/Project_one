@@ -1,0 +1,26 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model User {
+  id        Uuid @id @onCreate(uuid())
+  email     String             @unique
+  username  String?
+  password  String
+  tasks     Task[]
+  createdAt DateTime           @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
+
+model Task {
+  id        Uuid @id @onCreate(uuid())
+  title     String
+  content   String?
+  author    User               @relation(fields: [authorId], references: [id])
+  authorId  Uuid
+  createdAt DateTime           @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
